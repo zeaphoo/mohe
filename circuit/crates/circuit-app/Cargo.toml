@@ -1,0 +1,36 @@
+[package]
+name = "circuit-app"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-or-later"
+
+# cdylib so `cargo build --target wasm32-unknown-unknown --lib` emits a
+# linkable .wasm for wasm-bindgen; rlib keeps the native tests/binary working.
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+circuit-core = { path = "../circuit-core" }
+eframe = "0.32"
+egui = "0.32"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+    "Blob",
+    "CssStyleDeclaration",
+    "Document",
+    "Element",
+    "EventTarget",
+    "File",
+    "FileList",
+    "FileReader",
+    "HtmlAnchorElement",
+    "HtmlCanvasElement",
+    "HtmlElement",
+    "HtmlInputElement",
+    "Url",
+    "Window",
+] }

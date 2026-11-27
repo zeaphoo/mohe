@@ -1,0 +1,6 @@
+[workspace]
+resolver = "2"
+members = ["crates/circuit-core", "crates/circuit-app"]
+
+[profile.release]
+lto = true
